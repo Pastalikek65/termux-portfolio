@@ -6,6 +6,7 @@ async function fetchRepos() {
   const res = await fetch(`https://api.github.com/users/${user}/repos?per_page=100&sort=updated`, {
     headers: { Accept: "application/vnd.github+json" }
   })
+  if (res.status === 403 || res.status === 429) throw new Error(`rate limited (${res.status}) — try again in a minute or add token`)
   if (!res.ok) throw new Error(`github ${res.status}`)
   repos = await res.json()
   render()
